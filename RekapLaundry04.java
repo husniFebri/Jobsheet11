@@ -89,9 +89,28 @@ public class RekapLaundry04 {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String[] namaLayanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] hargaPerKg = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
+
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = sc.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = sc.nextInt();
+        sc.nextLine();
+
+        String[] namaLayanan = new String[jumlahLayanan];
+        int[] hargaPerKg = new int[jumlahLayanan];
+        String[] hari = new String[jumlahHari];
+        
+        System.out.println("\n===== INPUT NAMA LAYANAN =====");
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            namaLayanan[i] = sc.nextLine();
+            System.out.print("Harga per kg untuk " + namaLayanan[i] + ": ");
+            hargaPerKg[i] = sc.nextInt();
+            sc.nextLine();
+        }
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
 
         int[][] dataCucian = new int[namaLayanan.length][hari.length];
 
